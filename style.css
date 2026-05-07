@@ -1,0 +1,297 @@
+/* ─────────────────────────────────────
+   CSS VARIABLES — easy to customise
+───────────────────────────────────── */
+:root {
+  --bg:          #f5f5f0;
+  --surface:     #ffffff;
+  --border:      #e0e0d8;
+  --text:        #1a1a1a;
+  --muted:       #777770;
+  --income:      #16a34a;
+  --income-bg:   #f0fdf4;
+  --expense:     #dc2626;
+  --expense-bg:  #fef2f2;
+  --accent:      #1a1a1a;
+  --radius:      10px;
+  --shadow:      0 2px 8px rgba(0,0,0,0.07);
+}
+
+/* ─────────────────────────────────────
+   RESET & BASE
+───────────────────────────────────── */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 16px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ─────────────────────────────────────
+   HEADER
+───────────────────────────────────── */
+header {
+  background-color: var(--accent);
+  color: #ffffff;
+  text-align: center;
+  padding: 32px 20px;
+}
+
+header h1 {
+  font-size: 2rem;
+  font-weight: normal;
+  letter-spacing: -0.01em;
+}
+
+header p {
+  margin-top: 6px;
+  opacity: 0.7;
+  font-size: 0.95rem;
+}
+
+/* ─────────────────────────────────────
+   SUMMARY CARDS
+───────────────────────────────────── */
+.summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 columns on desktop */
+  gap: 16px;
+  max-width: 800px;
+  margin: 32px auto 0;
+  padding: 0 20px;
+}
+
+.card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.card-label {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+.card-amount {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+/* colour accents on cards */
+.card-balance  { border-top: 4px solid var(--accent); }
+.card-income   { border-top: 4px solid var(--income); }
+.card-expense  { border-top: 4px solid var(--expense); }
+
+.card-income  .card-amount { color: var(--income); }
+.card-expense .card-amount { color: var(--expense); }
+
+/* ─────────────────────────────────────
+   MAIN LAYOUT
+───────────────────────────────────── */
+main {
+  max-width: 800px;
+  margin: 32px auto 60px;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* 2 columns on desktop */
+  gap: 24px;
+  align-items: start;
+}
+
+/* ─────────────────────────────────────
+   FORM SECTION
+───────────────────────────────────── */
+.form-section,
+.history-section {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow);
+}
+
+h2 {
+  font-size: 1.1rem;
+  font-weight: bold;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* form fields */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 16px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+label {
+  font-size: 0.85rem;
+  font-weight: bold;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  background-color: var(--bg);
+  color: var(--text);
+  transition: border-color 0.2s;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+/* inline error messages */
+.error {
+  font-size: 0.8rem;
+  color: var(--expense);
+  display: none; /* hidden by default */
+}
+
+.error.visible {
+  display: block;
+}
+
+/* submit button */
+.btn-add {
+  width: 100%;
+  padding: 12px;
+  background-color: var(--accent);
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-family: inherit;
+  cursor: pointer;
+  transition: opacity 0.2s;
+  margin-top: 4px;
+}
+
+.btn-add:hover {
+  opacity: 0.85;
+}
+
+/* ─────────────────────────────────────
+   TRANSACTION LIST
+───────────────────────────────────── */
+.empty-msg {
+  color: var(--muted);
+  font-size: 0.9rem;
+  text-align: center;
+  padding: 20px 0;
+}
+
+#transaction-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.transaction-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 14px;
+  border-radius: 6px;
+  border-left: 4px solid;
+  font-size: 0.9rem;
+  gap: 10px;
+}
+
+.transaction-item.income {
+  background-color: var(--income-bg);
+  border-color: var(--income);
+}
+
+.transaction-item.expense {
+  background-color: var(--expense-bg);
+  border-color: var(--expense);
+}
+
+.transaction-desc {
+  flex: 1;
+  font-weight: bold;
+}
+
+.transaction-amount {
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.transaction-item.income  .transaction-amount { color: var(--income); }
+.transaction-item.expense .transaction-amount { color: var(--expense); }
+
+.btn-delete {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  color: var(--muted);
+  transition: color 0.15s;
+  padding: 0 4px;
+  flex-shrink: 0;
+}
+
+.btn-delete:hover {
+  color: var(--expense);
+}
+
+/* ─────────────────────────────────────
+   RESPONSIVE — MOBILE FIRST BREAKPOINT
+   @media kicks in BELOW 600px
+───────────────────────────────────── */
+@media (max-width: 600px) {
+
+  /* stack summary cards into 1 column */
+  .summary {
+    grid-template-columns: 1fr;
+  }
+
+  /* stack form and history into 1 column */
+  main {
+    grid-template-columns: 1fr;
+  }
+
+  /* stack amount + type side by side inputs */
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  header h1 {
+    font-size: 1.5rem;
+  }
+
+}
